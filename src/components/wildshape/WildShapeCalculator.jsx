@@ -7,8 +7,17 @@ import { formatMod } from '../../lib/format'
 import { AbilityText } from '../spells/SpellRef'
 import { bareCreatureType } from '../../lib/rules/dnd35'
 import AnarchicToggle from '../anarchic/AnarchicToggle'
+import SpeedRow from '../SpeedRow'
 import '../trackers/trackers.css'
 import './wildShape.css'
+
+// Totem Transformation adds 20 ft. of land speed to canine forms only (the
+// figure computeWildShapeStatBlock already returns).
+function totemNote(creature) {
+  return creature.isCanine && creature.speed.land != null
+    ? 'Land speed includes +20 ft. from Totem Transformation.'
+    : null
+}
 
 function wildShapeCost(creature) {
   const type = bareCreatureType(creature.type)
@@ -77,10 +86,6 @@ function AttackRoutine({ routine }) {
 // here, so this component never renders for the active case.
 function StatBlock({ statBlock }) {
   const { creature, hp, ac, saves, speed, attackRoutine, abilities } = statBlock
-  const speedText = Object.entries(speed)
-    .map(([type, ft]) => `${type === 'land' ? '' : type + ' '}${ft} ft.`)
-    .join(', ')
-
   return (
     <div className="wildshape-statblock">
       <p className="wildshape-title">
@@ -106,7 +111,7 @@ function StatBlock({ statBlock }) {
         </div>
       </div>
 
-      <p className="breakdown">Speed: {speedText}</p>
+      <SpeedRow speed={speed} note={totemNote(creature)} />
 
       <table className="data-table">
         <thead>
@@ -208,6 +213,7 @@ export default function WildShapeCalculator({ sheet, wildShapeStatBlock }) {
                   : 'no Totem Transformation bonus — not a canine form'}
                 ).
               </p>
+              <SpeedRow speed={wildShapeStatBlock.speed} />
               {wildShapeStatBlock.abilities.length > 0 && (
                 <>
                   <h3>Special Qualities &amp; Attacks</h3>

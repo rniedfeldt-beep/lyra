@@ -482,6 +482,15 @@ the `skills` sentence, and a collapsed "Appearance & Behavior". Everything is co
 missing field omits its piece, and a group saved before a field existed still renders. The
 preview defaults **collapsed**; an active group's block defaults **expanded**.
 
+**Speed** (`components/SpeedRow.jsx`, `lib/speed.js`) is one pill per movement mode on summon
+stat blocks, Quen and wild shape forms. It is **as printed** — no template or feat changes it.
+The two adjustments are elsewhere: +20 ft land on canine wild shape forms (Totem Transformation),
+and Quen's armor setting his land speed to 40. Any creature with a `fly` speed must also carry
+`flyManeuverability` (clumsy/poor/average/good/perfect); never iterate `speed` with
+`Object.entries`, since that key isn't a movement mode. The Janni's figures are its base speeds;
+in its printed chainmail it moves 20 ft, fly 15 ft. All ratings were read from the printed
+stat blocks; groups summoned before the field existed backfill it from the creature data.
+
 ### 8.7 Active-summon state
 A group = `{ id, label, remainingRounds, hpMax, tempHpMax, greenboundEligible, source, statBlock,
 members[] }`, `source = {kind:'sna'|'spell', slotLevel, spellId?, spellName?}` (older groups
@@ -616,7 +625,7 @@ level, 65 wild-shape-eligible, 17 with `summonedBy`. `build_sna.py` is the Pytho
 generated the first MM entries; `*.bak` is gitignored.
 
 **Fields:** `name`, `source`, `page`, `size` (normalised on read), `type` (with subtypes in
-parens), `hitDice` (printed string), `speed{land,fly,swim…}`, `naturalArmor`, `abilities`,
+parens), `hitDice` (printed string), `speed{land,fly,flyManeuverability,swim,burrow,climb}` (§8.6), `naturalArmor`, `abilities`,
 `baseAttackBonus`, `attacks[{name,natural,primary,count?,damage,crit}]` (`crit` `null` when none
 printed or when immune), `specialAttacks[]` / `specialQualities[]` (free text with mechanics in
 parens — see §8.5, §10 for who parses it), `skills` (one sentence), `feats[]`, `challengeRating`,

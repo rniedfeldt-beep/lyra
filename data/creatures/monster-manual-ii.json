@@ -8,7 +8,8 @@
     "hitDice": "4d10+8",
     "speed": {
       "land": 60,
-      "fly": 30
+      "fly": 30,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -297,7 +298,8 @@
     "hitDice": "10d10+50",
     "speed": {
       "land": 20,
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "poor"
     },
     "naturalArmor": 8,
     "abilities": {
@@ -768,7 +770,8 @@
     "hitDice": "12d8+36",
     "speed": {
       "land": 10,
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 4,
     "abilities": {

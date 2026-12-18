@@ -59,7 +59,8 @@
     "type": "Elemental (Air, Extraplanar, Swarm)",
     "hitDice": "7d8",
     "speed": {
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 1,
     "abilities": {

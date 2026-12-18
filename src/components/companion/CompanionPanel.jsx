@@ -4,6 +4,7 @@ import { DamageHealRow } from '../trackers/TrackersPanel'
 import { formatMod } from '../../lib/format'
 import { computeCompanionStatBlock } from '../../lib/calc/companion'
 import { abilityMod } from '../../lib/calc/abilities'
+import SpeedRow from '../SpeedRow'
 
 const ABILITY_ORDER = [
   ['str', 'STR'],
@@ -97,11 +98,8 @@ export default function CompanionPanel({ companion }) {
             <span className="stat-pill-label">Flat-footed</span>
             <span className="stat-pill-value">{ac.flatFooted}</span>
           </div>
-          <div className="stat-pill">
-            <span className="stat-pill-label">Speed</span>
-            <span className="stat-pill-value">{speed} ft.</span>
-          </div>
         </div>
+        <SpeedRow speed={speed} />
       </div>
 
       <div className="tracker-block">

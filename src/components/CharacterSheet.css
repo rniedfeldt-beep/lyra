@@ -287,3 +287,10 @@
 .class-skill-mark.is-class-skill {
   color: var(--accent);
 }
+
+/* Fly maneuverability, under the speed it belongs to. */
+.speed-maneuverability {
+  display: block;
+  font-size: 11px;
+  color: var(--text);
+}

@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveState } from '../lib/liveState/LiveStateContext'
+import { formatSpeed } from '../lib/speed'
 import { formatMod, SPELL_LEVEL_LABELS } from '../lib/format'
 import ErrorBoundary from './ErrorBoundary'
 import TrackersPanel from './trackers/TrackersPanel'
@@ -120,9 +121,6 @@ function CombatStatsCore({ sheet, wildShapeStatBlock }) {
   const wild = !!wildShapeStatBlock
   const currentInitiative = wild ? wildShapeStatBlock.initiative : initiative
   const currentSpeed = wild ? wildShapeStatBlock.speed.land : speed.total
-  const extraMovement = wild
-    ? Object.entries(wildShapeStatBlock.speed).filter(([type]) => type !== 'land')
-    : []
 
   return (
     <Card title="Combat Stats">
@@ -147,10 +145,8 @@ function CombatStatsCore({ sheet, wildShapeStatBlock }) {
       <p className="breakdown">
         {wild ? (
           <>
-            {wildShapeStatBlock.creature.name} form: {currentSpeed} ft. land
-            {extraMovement.length > 0 &&
-              `, ${extraMovement.map(([type, ft]) => `${ft} ft. ${type}`).join(', ')}`}{' '}
-            · base land speed (no wild shape) {speed.total} ft.
+            {wildShapeStatBlock.creature.name} form: {formatSpeed(wildShapeStatBlock.speed)}
+            {' '}· base land speed (no wild shape) {speed.total} ft.
           </>
         ) : (
           <>

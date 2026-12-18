@@ -124,7 +124,8 @@ export function computeCompanionStatBlock(companion) {
     }
   })
 
-  const speed = companion.armor?.speed ?? companion.speed.land
+  // His armor's printed speed replaces his base land speed.
+  const speed = { ...companion.speed, land: companion.armor?.speed ?? companion.speed.land }
 
   const initiative = dexMod
   const grapple = companion.baseAttackBonus + strMod + grappleSizeModifier(companion.size)

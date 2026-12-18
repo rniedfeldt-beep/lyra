@@ -16,6 +16,7 @@ import { monsterManual, greenboundTemplate, simpleTemplates } from '../../lib/lo
 import { formatMod, SPELL_LEVEL_LABELS } from '../../lib/format'
 import PartySection from '../layout/PartySection'
 import ErrorBoundary from '../ErrorBoundary'
+import SpeedRow from '../SpeedRow'
 import { AbilityText, SpellRef, SpellRefWith } from '../spells/SpellRef'
 import './summon.css'
 
@@ -162,9 +163,9 @@ export function SummonStatBlock({ statBlock }) {
   // falls back to the plain one.
   const appearanceText = (statBlock.greenboundEligible && creature.appearanceGreenbound) || creature.appearance
 
-  const speedText = Object.entries(speed)
-    .map(([t, ft]) => `${t === 'land' ? '' : t + ' '}${ft} ft.`)
-    .join(', ')
+  // Speed is printed speed: no template or feat changes it. A group summoned
+  // before fly maneuverability was recorded fills it in from the creature data.
+  const printedSpeed = { ...monsterManual.find((c) => c.name === creature.name)?.speed, ...speed }
 
   return (
     <div className="summon-statblock">
@@ -254,7 +255,7 @@ export function SummonStatBlock({ statBlock }) {
         </div>
       </div>
 
-      <p className="breakdown">Speed: {speedText}</p>
+      <SpeedRow speed={printedSpeed} />
 
       {statBlock.naturalWeaponRoutine && (
         <AttackRoutineList title="Natural Weapon Routine" routine={statBlock.naturalWeaponRoutine} noCrits={noCrits} />

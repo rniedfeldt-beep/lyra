@@ -126,7 +126,8 @@
     "hitDice": "4d8+12",
     "speed": {
       "land": 20,
-      "fly": 40
+      "fly": 40,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 5,
     "abilities": {
@@ -503,7 +504,8 @@
     "hitDice": "1d8+1",
     "speed": {
       "land": 10,
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 1,
     "abilities": {
@@ -779,7 +781,8 @@
     "hitDice": "1d8",
     "speed": {
       "land": 10,
-      "fly": 40
+      "fly": 40,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 2,
     "abilities": {
@@ -1058,7 +1061,8 @@
     "type": "Elemental",
     "hitDice": "2d8",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -1295,7 +1299,8 @@
     "hitDice": "3d10+9",
     "speed": {
       "land": 50,
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -1624,7 +1629,8 @@
     "hitDice": "4d10+4",
     "speed": {
       "land": 10,
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -1756,7 +1762,8 @@
     "hitDice": "4d10+4",
     "speed": {
       "land": 10,
-      "fly": 70
+      "fly": 70,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -2082,7 +2089,8 @@
     "type": "Outsider",
     "hitDice": "3d8+3",
     "speed": {
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -2393,7 +2401,8 @@
     "type": "Elemental",
     "hitDice": "4d8+8",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -3131,7 +3140,8 @@
     "type": "Outsider",
     "hitDice": "7d8+7",
     "speed": {
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 6,
     "abilities": {
@@ -3365,7 +3375,8 @@
     "type": "Elemental",
     "hitDice": "8d8+24",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -3622,7 +3633,8 @@
     "hitDice": "7d10+21",
     "speed": {
       "land": 30,
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 6,
     "abilities": {
@@ -3685,7 +3697,8 @@
     "hitDice": "6d8+6",
     "speed": {
       "land": 30,
-      "fly": 20
+      "fly": 20,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 1,
     "abilities": {
@@ -4206,7 +4219,8 @@
     "hitDice": "4d10+12",
     "speed": {
       "land": 60,
-      "fly": 120
+      "fly": 120,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -4266,7 +4280,8 @@
     "hitDice": "1/4d8",
     "speed": {
       "land": 5,
-      "fly": 40
+      "fly": 40,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 0,
     "abilities": {
@@ -4407,7 +4422,8 @@
     "hitDice": "1/4d8",
     "speed": {
       "land": 10,
-      "fly": 40
+      "fly": 40,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 0,
     "abilities": {
@@ -4663,7 +4679,8 @@
     "hitDice": "1/2d6+1",
     "speed": {
       "land": 20,
-      "fly": 40
+      "fly": 40,
+      "flyManeuverability": "poor"
     },
     "naturalArmor": 2,
     "abilities": {
@@ -5263,7 +5280,8 @@
     "hitDice": "1d6",
     "speed": {
       "land": 20,
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 1,
     "abilities": {
@@ -5331,7 +5349,8 @@
     "type": "Outsider",
     "hitDice": "15d8+45",
     "speed": {
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 8,
     "abilities": {
@@ -5461,7 +5480,8 @@
     "hitDice": "7d8+14",
     "speed": {
       "land": 20,
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -5528,7 +5548,8 @@
     "hitDice": "8d8+16",
     "speed": {
       "land": 30,
-      "fly": 30
+      "fly": 30,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -5896,7 +5917,8 @@
     "hitDice": "1d6",
     "speed": {
       "land": 20,
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 1,
     "abilities": {
@@ -5959,7 +5981,8 @@
     "hitDice": "18d8+126",
     "speed": {
       "land": 20,
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 9,
     "abilities": {
@@ -6308,7 +6331,8 @@
     "hitDice": "1d6",
     "speed": {
       "land": 20,
-      "fly": 60
+      "fly": 60,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 1,
     "abilities": {
@@ -6374,7 +6398,8 @@
     "type": "Elemental",
     "hitDice": "16d8+64",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -6440,7 +6465,8 @@
     "type": "Elemental",
     "hitDice": "21d8+84",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 8,
     "abilities": {
@@ -6508,7 +6534,8 @@
     "type": "Elemental",
     "hitDice": "24d8+96",
     "speed": {
-      "fly": 100
+      "fly": 100,
+      "flyManeuverability": "perfect"
     },
     "naturalArmor": 8,
     "abilities": {

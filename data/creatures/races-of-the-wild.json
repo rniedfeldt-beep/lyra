@@ -61,7 +61,8 @@
     "hitDice": "5d8+10",
     "speed": {
       "land": 10,
-      "fly": 80
+      "fly": 80,
+      "flyManeuverability": "average"
     },
     "naturalArmor": 3,
     "abilities": {

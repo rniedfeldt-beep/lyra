@@ -123,7 +123,8 @@
     "hitDice": "10d8+40",
     "speed": {
       "land": 40,
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 10,
     "abilities": {
@@ -1143,7 +1144,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "2d8",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -1195,7 +1197,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "4d8+8",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 3,
     "abilities": {
@@ -1247,7 +1250,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "8d8+24",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -1301,7 +1305,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "16d8+64",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 4,
     "abilities": {
@@ -1355,7 +1360,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "21d8+84",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 8,
     "abilities": {
@@ -1410,7 +1416,8 @@
     "type": "Elemental (Air, Fire)",
     "hitDice": "24d8+96",
     "speed": {
-      "fly": 90
+      "fly": 90,
+      "flyManeuverability": "good"
     },
     "naturalArmor": 8,
     "abilities": {
