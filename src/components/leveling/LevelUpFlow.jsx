@@ -376,7 +376,8 @@ export default function LevelUpFlow({ sheet, onClose }) {
         <div className="level-up-block level-up-callout">
           <h3>Level 9 unlocks</h3>
           <div>
-            5th-level spell slots, and <SpellRef name="cure critical wounds" /> as a spontaneous conversion.
+            5th-level spell slots, with <SpellRef name="cure critical wounds" /> and{' '}
+            <SpellRef name="summon nature's ally V" /> as spontaneous conversions.
           </div>
         </div>
       )}

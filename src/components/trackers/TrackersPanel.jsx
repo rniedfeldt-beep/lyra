@@ -13,6 +13,8 @@ import {
   setDailyUse,
 } from '../../lib/liveState/actions'
 import { spontaneousConversions } from '../../lib/loadData'
+import { conversionsForLevel } from '../../lib/calc/spontaneousConversions'
+import { loadSpellGroups } from '../../lib/preparedSpellSearch'
 import { SPELL_LEVEL_LABELS } from '../../lib/format'
 import XpTracker from '../leveling/XpTracker'
 import './trackers.css'
@@ -198,6 +200,24 @@ function AtWillDescription({ spellName }) {
   return text ? <> {text}.</> : null
 }
 
+// The cure and summon nature's ally spells castable from this level's slots,
+// read out of the spell data (loaded on first use, like the slot search).
+function LevelConversions({ level }) {
+  const [groups, setGroups] = useState(null)
+  useEffect(() => {
+    let cancelled = false
+    loadSpellGroups().then((loaded) => {
+      if (!cancelled) setGroups(loaded)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  if (!groups) return null
+  const names = conversionsForLevel(groups, spontaneousConversions.families, level)
+  return names.length > 0 ? <SpellPillGroup label="Always available" names={names} /> : null
+}
+
 function PreparedSpellsTracker({ spellSlots }) {
   const { state, update, clearPreparedSpells } = useLiveState()
   const levels = [
@@ -235,9 +255,7 @@ function PreparedSpellsTracker({ spellSlots }) {
                 />
               ))}
             </div>
-            {spontaneousConversions.byLevel[level] && (
-              <SpellPillGroup label="Always available" names={spontaneousConversions.byLevel[level]} />
-            )}
+            <LevelConversions level={level} />
           </div>
         ))}
         <button

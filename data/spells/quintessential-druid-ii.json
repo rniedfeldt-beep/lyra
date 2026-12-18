@@ -488,5 +488,31 @@
     "spellResistance": "No",
     "description": "Opens a roughly circular extradimensional room inside a tree (five times the trunk's diameter), reached through a portal in the bark near the casting point. Simply furnished, with fruit on the table if the tree bears any and water dripping from the ceiling. Anything left inside when the spell ends is ejected unharmed. Focus: the tree.",
     "abilityType": "spell"
+  },
+  {
+    "name": "Summon Nature’s Minor Ally",
+    "source": "The Quintessential Druid II",
+    "page": 63,
+    "spellLevelDruid": 0,
+    "school": "Conjuration",
+    "subschool": "Summoning",
+    "descriptors": [],
+    "components": [
+      "V",
+      "S",
+      "DF"
+    ],
+    "castingTime": "1 round",
+    "range": null,
+    "targetAreaEffect": {
+      "type": "effect",
+      "value": "One summoned creature"
+    },
+    "duration": "1 round/level (D)",
+    "savingThrow": "None",
+    "spellResistance": "No",
+    "description": "Works like summon nature’s ally I, but calls only a Tiny or Diminutive animal of no more than 1/2 Hit Die, such as a bat, cat, lizard, rat, raven, Tiny viper, toad or weasel.",
+    "otherPrintings": [],
+    "abilityType": "spell"
   }
 ]

@@ -294,7 +294,7 @@ conversions without a counter.
 | **None of those feats apply to Summon Fey / Dire Hawk / Elementite Swarm** (they name SNA only) — a per-spell flag so the DM can flip it | `tables/summonSpells.json` |
 | Young/advanced/giant = **Pathfinder rebuild rules**, canines only (never mix with MM size advances) | `templates/*.json` |
 | Orisons unlimited; casting a cure/SNA conversion at levels 1–5 spends a slot of that level | `spontaneousConversions.json`, `TrackersPanel` |
-| Druid **Cure progression offset**: light at 1st; moderate/serious/critical at 3rd/4th/5th; no Cure at 2nd | `spontaneousConversions.json` |
+| Druid **Cure progression offset**: light at 1st; moderate/serious/critical at 3rd/4th/5th; no Cure at 2nd | the druid levels in `data/spells/`, read by `conversionsForLevel` |
 | Anarchic template via Iconic Manifestation (Lyra is chaotic neutral) | §7 |
 | Quen's armor **reduces his speed to 40**; progression table is the authority | `animal-companion.json` |
 | Strong Soul is a PGtF regional feat gifted to the party | feat files |
@@ -544,9 +544,14 @@ and just gets no description. A slot naming any extracted spell shows a chevron 
 full reference entry. Long Rest keeps the text; a separate **Clear prepared spells** button
 wipes it.
 
-**Always available, outside prepared slots** (`tables/spontaneousConversions.json`): per level,
-the Spontaneous Healer cure conversion and the SNA conversion (pills labelled "Always
-available"; casting one still spends a slot of that level except at orison level). Separate
+**Always available, outside prepared slots**: per level, the Spontaneous Healer cure spell and
+the Summon Nature's Ally conversion (pills labelled "Always available"; casting one still spends
+a slot of that level except at orison level). **The list is derived, never typed out**:
+`conversionsForLevel` (`calc/spontaneousConversions.js`) takes every `data/spells/` entry whose
+name matches a family pattern in `tables/spontaneousConversions.json` and whose druid level is
+that level, so new slot levels fill in by themselves (6th–9th get the mass cures and SNA VI–IX).
+No match, no pill — druids have no Cure at 2nd. A hand-kept list once left SNA V off 5th level.
+Separate
 `alwaysAvailable` list = at-will spell-like abilities with no slot and no limit, shown under
 **"At-will"** (Detect Manifest Zone, PS 2; its description is pulled from `data/spells/` by
 `spell` name, lazily).
@@ -604,9 +609,9 @@ entry as a reprint; if mechanics differ it's a different spell (Entomb in Frostb
 `[War]` spells need War Magic Study and Dark Sun defiler spells have no equivalent here — both
 flagged on the entry, not silently added.
 
-**Coverage** (906 entries / 25 files incl. 12 reference-only): PHB 175, Spell Compendium 261,
+**Coverage** (907 entries / 25 files incl. 12 reference-only): PHB 175, Spell Compendium 261,
 Complete Divine 66, Masters of the Wild 62, Frostburn 59, Sandstorm 52, Dragon Magazine 44,
-Quintessential Druid 35 + II 18, Savage Species 18, Complete Adventurer 17, Planar Handbook 16,
+Quintessential Druid 35 + II 19, Savage Species 18, Complete Adventurer 17, Planar Handbook 16,
 Complete Mage 15, Complete Arcane 12, Complete Champion 12, PGtF 9 (hand-curated from a 6-page
 PDF; the book has no text layer), Serpent Kingdoms 5, Eberron CS 4, Lords of Madness 4, Races
 of the Wild 3, Faiths of Eberron 2, Libris Mortis 2, Lost Empires 2, Kingdoms of Kalamar 1
@@ -804,7 +809,7 @@ heights or sticky headers land at the wrong offset (`partySection.css` stacks th
   daily-ability tracking; Summons Out + Next round; effects ledger.
 - XP tracking, level-up flow, ability score editor, skill purchase, feat picker with prerequisite
   flags, Quen's table-driven progression with HP-roll prompts.
-- Spells tab over 894 extracted spells; prepared-spell search; expandable spell references
+- Spells tab over 895 extracted spells; prepared-spell search; expandable spell references
   everywhere; all 45 skills listed.
 - Spell-card tool: composer, paste parser, Supabase persistence, auto-fit, print sheets.
 
