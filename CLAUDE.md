@@ -607,8 +607,10 @@ unlimited once prepared (Mage Hand) — not the same thing as Detect Manifest Zo
   `[{class, level}]` or `{"Sor/Wiz": 0}` (the loader makes both a list). Shown as class badges
   in place of a druid level; the numeric level filters skip it.
 - `lyraPreparableAt` — the spell level at which a non-druid spell enters Lyra's preparable pool.
-  The slot picker offers it at that level beside the druid spells, tagged "Arcane" (or "Not
-  druid"), and it uses one of that level's slots. It is *not* an always-available conversion.
+  The slot picker offers it at that level beside the druid spells, marked with a one-letter pill
+  ("A" for arcane, "N" otherwise; the word shows on hover, tap or long-press — `title` alone does
+  nothing on iOS), and it uses one of that level's slots. Keep the pill narrow: the word "Arcane"
+  pushed "Mage Hand" out of a phone-width slot. It is *not* an always-available conversion.
 - `grantedBy` — why Lyra has a spell that isn't on her class list (shown as "Granted by …"):
   Mage Hand ← Otherworldly Magic (PF2e Elf ancestry feat, level 9, DM-approved leveling table;
   its PF2e heightening has no 3.5 equivalent — printed 3.5 spell used pending a DM ruling);

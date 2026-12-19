@@ -1,11 +1,59 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { findSpellGroup, loadSpellGroups, suggestSpells } from '../../lib/preparedSpellSearch'
 
 const SpellDescription = lazy(() => import('../spells/SpellDescription'))
 
 // Marks a spell that isn't a druid spell, in the pick-list and on the slot.
+// One letter, so it doesn't crowd the spell's name out of its field; hovering
+// shows the word, and so does a tap or long-press (iOS has no hover, and
+// ignores `title`).
+const LONG_PRESS_MS = 400
+const LABEL_MS = 2000
+
 function OffListTag({ group }) {
-  return <span className="off-list-tag">{group.isArcane ? 'Arcane' : 'Not druid'}</span>
+  const label = group.isArcane ? 'Arcane' : 'Not druid'
+  const [shown, setShown] = useState(false)
+  const pressTimer = useRef(null)
+  const cancelPress = () => clearTimeout(pressTimer.current)
+
+  useEffect(() => {
+    if (!shown) return
+    const hide = setTimeout(() => setShown(false), LABEL_MS)
+    return () => clearTimeout(hide)
+  }, [shown])
+  useEffect(() => cancelPress, [])
+
+  return (
+    <span className="off-list-wrap">
+      <button
+        type="button"
+        className="off-list-tag"
+        title={label}
+        aria-label={label}
+        onClick={() => setShown(true)}
+        onPointerDown={() => {
+          pressTimer.current = setTimeout(() => setShown(true), LONG_PRESS_MS)
+        }}
+        onPointerUp={cancelPress}
+        onPointerLeave={cancelPress}
+        onPointerCancel={cancelPress}
+        onContextMenu={(e) => e.preventDefault()}
+        // In the pick-list, pressing the pill asks what it means; it must not
+        // also pick the spell or take focus from the input.
+        onMouseDown={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+      >
+        {label.charAt(0)}
+      </button>
+      {shown && (
+        <span className="off-list-label" role="tooltip">
+          {label}
+        </span>
+      )}
+    </span>
+  )
 }
 
 // One prepared-spell slot (an orison counts as level 0): a plain text input

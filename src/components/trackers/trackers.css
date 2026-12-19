@@ -424,16 +424,64 @@
 }
 
 /* A prepared spell from outside the druid list. */
-.off-list-tag {
+.off-list-wrap {
+  position: relative;
+  display: inline-flex;
   flex: none;
   align-self: center;
-  margin-left: 6px;
-  padding: 0 6px;
+}
+
+.off-list-tag {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
   border: 1px solid var(--accent-border);
   border-radius: 999px;
+  background: transparent;
   color: var(--accent);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  cursor: help;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.off-list-label {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 25;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.prepared-slot-suggestions .off-list-wrap {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* A tagged slot gives up a little padding so the spell's name still fits in
+   the narrowest column the grid makes. */
+.prepared-slot-field:has(.off-list-wrap) {
+  gap: 3px;
+}
+
+.prepared-slot-field:has(.off-list-wrap) input[type='text'] {
+  padding-left: 4px;
+  padding-right: 2px;
+}
+
+.prepared-slot-field:has(.off-list-wrap) .prepared-slot-toggle {
+  width: 24px;
 }
