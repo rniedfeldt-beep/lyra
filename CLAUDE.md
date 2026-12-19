@@ -804,6 +804,15 @@ each summon and the Spells tab their own colour-coded block with a sticky header
 - **Reference**: spell-slot table, equipment, feats, Anarchic reference, Quicksilver attack
   routine (rarely used mid-combat).
 - **Spells**: `SpellReferenceTab` (lazy).
+**Section index** (`layout/SectionIndex.jsx`): a ☰ button in the pinned combat bar opens a jump
+list for the current tab (not on Spells), closed by default and closed again by a jump, an
+outside tap, Escape or a tab change. It is **read from the DOM when opened — never hand-list
+sections**: every `section.card` is picked up by its h2 automatically; a block inside a card
+joins with `data-jump=""` (Prepared Spells, Wild Shape, Daily Abilities); on Companions the
+entries are `PartySection`s with `jump` (`jumpLabel` "name ×alive", `jumpDetail` rounds left;
+builders and Summons Out use `jumpLast` so Quen and the summon groups come first). Jumps allow
+for the combat bar, tab bar and sticky party header.
+
 Each tab's `scrollY` is saved on leave and restored via `requestAnimationFrame` (the Spells tab's
 height swings with its filters).
 

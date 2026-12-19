@@ -1,0 +1,70 @@
+.section-index {
+  display: flex;
+}
+
+/* Sized for a thumb: the bar is 44px tall. */
+.section-index-toggle {
+  width: 42px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.section-index-toggle[aria-expanded='true'] {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* Positioned against the combat bar, so it drops from it wherever the page
+   is scrolled, above the tab bar and section headers. */
+.section-index-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(320px, 100%);
+  max-height: calc(100vh - var(--combatbar-height) - 16px);
+  max-height: calc(100dvh - var(--combatbar-height) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.section-index-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-index-panel li + li {
+  border-top: 1px solid var(--border);
+}
+
+.section-index-panel li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-h);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.section-index-detail {
+  flex: none;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+}

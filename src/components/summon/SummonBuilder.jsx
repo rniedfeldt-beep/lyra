@@ -509,6 +509,8 @@ function ActiveSummonOverview({ groups }) {
     <PartySection
       color="summon"
       title="Summons Out"
+      jump
+      jumpLast
       subtitle={`${total} creature${total === 1 ? '' : 's'} in ${groups.length} group${groups.length === 1 ? '' : 's'}`}
     >
       <div className="summon-overview-controls">
@@ -553,6 +555,9 @@ export function ActiveSummonSections() {
         <PartySection
           color="summon"
           title={`${s.label} ×${s.members.length} — ${s.remainingRounds} rounds left`}
+          jump
+          jumpLabel={`${s.label} ×${s.members.filter((m) => m.status === 'active').length}`}
+          jumpDetail={s.remainingRounds > 0 ? `${s.remainingRounds} rd left` : 'expired'}
         >
           <div className="active-summon-controls">
             <div className="stepper">

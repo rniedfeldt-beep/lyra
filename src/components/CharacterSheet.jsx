@@ -11,6 +11,7 @@ import SummonBuilder, { ActiveSummonSections } from './summon/SummonBuilder'
 import SpellSummonBuilder from './summon/SpellSummonBuilder'
 import CompanionPanel from './companion/CompanionPanel'
 import { RichText, SpellRef } from './spells/SpellRef'
+import SectionIndex from './layout/SectionIndex'
 import CombatBar from './layout/CombatBar'
 import PartySection from './layout/PartySection'
 import TabBar from './layout/TabBar'
@@ -601,7 +602,11 @@ export default function CharacterSheet() {
 
   return (
     <>
-      <CombatBar sheet={sheet} wildShapeStatBlock={wildShapeStatBlock} />
+      <CombatBar
+        sheet={sheet}
+        wildShapeStatBlock={wildShapeStatBlock}
+        sectionIndex={activeTab !== 'spells' && <SectionIndex key={activeTab} />}
+      />
       <TabBar active={activeTab} onChange={handleTabChange} />
       <div className="sheet">
         <header className="sheet-header">
@@ -635,19 +640,25 @@ export default function CharacterSheet() {
 
         {activeTab === 'companions' && (
           <>
-            <PartySection color="quen" title={companion.name} subtitle="Animal companion">
+            <PartySection color="quen" title={companion.name} subtitle="Animal companion" jump>
               <ErrorBoundary label="Animal companion">
                 <CompanionPanel companion={companion} />
               </ErrorBoundary>
             </PartySection>
 
-            <PartySection color="summon" title="Summon Nature's Ally" subtitle="Build a new summon">
+            <PartySection color="summon" title="Summon Nature's Ally" subtitle="Build a new summon" jump jumpLast>
               <ErrorBoundary label="Summon builder">
                 <SummonBuilder sheet={sheet} />
               </ErrorBoundary>
             </PartySection>
 
-            <PartySection color="summon" title="Other Summon Spells" subtitle="Summon Fey, Dire Hawk, Elementite Swarm">
+            <PartySection
+              color="summon"
+              title="Other Summon Spells"
+              subtitle="Summon Fey, Dire Hawk, Elementite Swarm"
+              jump
+              jumpLast
+            >
               <ErrorBoundary label="Other summon spells builder">
                 <SpellSummonBuilder sheet={sheet} />
               </ErrorBoundary>

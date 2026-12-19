@@ -61,3 +61,37 @@
   margin-left: 3px;
   cursor: help;
 }
+
+.combat-bar-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.combat-bar-name,
+.combat-bar-form {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The narrowest phones: tighten the spacing so the index button doesn't
+   squeeze the name out. */
+@media (max-width: 360px) {
+  .combat-bar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .combat-bar-lead {
+    gap: 6px;
+  }
+
+  .combat-bar-stats {
+    gap: 8px;
+  }
+
+  .combat-bar .section-index-toggle {
+    width: 36px;
+  }
+}

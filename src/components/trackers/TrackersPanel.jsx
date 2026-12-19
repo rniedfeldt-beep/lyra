@@ -226,7 +226,7 @@ function PreparedSpellsTracker({ spellSlots }) {
   ]
 
   return (
-    <div className="tracker-block">
+    <div className="tracker-block" data-jump="">
       <Collapsible title="Prepared Spells" defaultExpanded={false} prominent>
         {spontaneousConversions.alwaysAvailable?.length > 0 && (
           <div className="always-available-block">
@@ -277,7 +277,7 @@ function WildShapeTracker({ max }) {
   const used = state.wildShapeUsed
 
   return (
-    <div className="tracker-block">
+    <div className="tracker-block" data-jump="">
       <h3>Wild Shape</h3>
       <div className="stepper">
         <button type="button" disabled={used <= 0} onClick={() => update((s) => setWildShapeUsed(s, used - 1))}>
@@ -298,7 +298,7 @@ function DailyUsesTracker({ dailyAbilities }) {
   const { state, update } = useLiveState()
 
   return (
-    <div className="tracker-block">
+    <div className="tracker-block" data-jump="">
       <h3>Daily Abilities</h3>
       <ul className="daily-uses-list">
         {dailyAbilities.map((a) => {

@@ -8,7 +8,7 @@ import './combatBar.css'
 // (same numbers shown in the main stat block further down), with the base
 // value struck through beside them so what reverting gives back is never
 // more than a glance away.
-export default function CombatBar({ sheet, wildShapeStatBlock }) {
+export default function CombatBar({ sheet, wildShapeStatBlock, sectionIndex }) {
   const { state } = useLiveState()
   const wild = !!wildShapeStatBlock
   const currentAc = wild ? wildShapeStatBlock.ac.total : sheet.ac.total
@@ -16,14 +16,17 @@ export default function CombatBar({ sheet, wildShapeStatBlock }) {
 
   return (
     <div className="combat-bar">
-      <span className="combat-bar-name">
-        {sheet.character.name}
-        {wild && (
-          <span className="combat-bar-form" title="Currently wild shaped">
-            🐾 {wildShapeStatBlock.creature.name}
-          </span>
-        )}
-      </span>
+      <div className="combat-bar-lead">
+        {sectionIndex}
+        <span className="combat-bar-name">
+          {sheet.character.name}
+          {wild && (
+            <span className="combat-bar-form" title="Currently wild shaped">
+              🐾 {wildShapeStatBlock.creature.name}
+            </span>
+          )}
+        </span>
+      </div>
       <div className="combat-bar-stats">
         <span className="combat-bar-stat">
           <span className="combat-bar-label">HP</span>
