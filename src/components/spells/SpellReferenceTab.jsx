@@ -100,12 +100,14 @@ function sortLevelFor(group, levelFilter) {
   return group.levels.length ? Math.min(...group.levels) : null
 }
 
-// isPureSpellLike: true only for a group with no numeric level anywhere
-// (like Detect Manifest Zone) — a dual entry with a real level (Intensify
-// Manifest Zone) still gets its normal "Nth Level" header, since the Sp
-// badge on its printing already communicates the spell-like half.
-function levelHeaderLabel(level, isPureSpellLike) {
-  if (level == null) return isPureSpellLike ? 'Spell-Like Ability' : 'Level Unknown'
+// Spells with no druid level sort after every level, each kind together.
+function unlevelledSection(group) {
+  if (group.isCantrip) return 'Arcane Cantrips'
+  return group.hasSpellLike ? 'Spell-Like Ability' : 'Level Unknown'
+}
+
+function levelHeaderLabel(level, group) {
+  if (level == null) return unlevelledSection(group)
   if (level === 0) return 'Orisons'
   return `${SPELL_LEVEL_LABELS[level]} Level`
 }
@@ -149,6 +151,10 @@ export default function SpellReferenceTab() {
       const aLevel = sortLevelFor(a, levelFilter) ?? Infinity
       const bLevel = sortLevelFor(b, levelFilter) ?? Infinity
       if (aLevel !== bLevel) return aLevel - bLevel
+      if (aLevel === Infinity) {
+        const bySection = unlevelledSection(a).localeCompare(unlevelledSection(b))
+        if (bySection !== 0) return bySection
+      }
       return a.name.localeCompare(b.name)
     })
   }, [search, levelFilter, sourceFilter])
@@ -215,13 +221,14 @@ export default function SpellReferenceTab() {
         <div className="spell-results-list">
           {filtered.map((g, i) => {
             const level = sortLevelFor(g, levelFilter)
-            const prevLevel = i > 0 ? sortLevelFor(filtered[i - 1], levelFilter) : undefined
-            const isPureSpellLike = g.hasSpellLike && g.levels.length === 0
+            const header = levelHeaderLabel(level, g)
+            const prev = i > 0 ? filtered[i - 1] : null
+            const prevHeader = prev && levelHeaderLabel(sortLevelFor(prev, levelFilter), prev)
             return (
               <ErrorBoundary key={g.name} label={`"${g.name}"`}>
                 <SpellCard
                   group={g}
-                  levelHeader={level !== prevLevel ? levelHeaderLabel(level, isPureSpellLike) : null}
+                  levelHeader={header !== prevHeader ? header : null}
                 />
               </ErrorBoundary>
             )

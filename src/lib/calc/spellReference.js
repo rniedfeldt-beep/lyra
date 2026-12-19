@@ -85,6 +85,13 @@ function buildSpellGroup(name, entries) {
     (a, b) => a - b,
   )
   const hasSpellLike = printings.some((p) => p.abilityType === 'spell-like')
+  const isCantrip = printings.some((p) => p.abilityType === 'cantrip')
+
+  // A spell off the druid list that Lyra can nonetheless prepare: the level
+  // it enters her pool at, and whether it's arcane (for the picker's tag).
+  const granted = entries.find((e) => e.lyraPreparableAt != null)
+  const lyraPreparableAt = granted?.lyraPreparableAt ?? null
+  const isArcane = (granted?.spellLevels ?? []).some((sl) => /^(brd|sor|wiz)/i.test(sl.class))
 
   return {
     name,
@@ -92,6 +99,9 @@ function buildSpellGroup(name, entries) {
     levels,
     levelsDisagree: levels.length > 1,
     hasSpellLike,
+    isCantrip,
+    lyraPreparableAt,
+    isArcane,
   }
 }
 

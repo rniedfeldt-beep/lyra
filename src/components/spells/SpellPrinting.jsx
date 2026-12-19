@@ -88,13 +88,20 @@ function ResolvedFunctionsAs({ reference }) {
 export function PrintingBlock({ printing }) {
   const { source, page, spellLevelDruid, note, full, abilityType, usage } = printing
   const isSpellLike = abilityType === 'spell-like'
-  const classLevels = full?.referenceOnly ? full.spellLevels : null
+  // No druid level but known class levels: show those instead.
+  const classLevels = spellLevelDruid == null ? full?.spellLevels : null
+  const cantripBadge = abilityType === 'cantrip' && (
+    <span className="spell-printing-level spell-printing-splike">Cantrip — {usage}</span>
+  )
 
   return (
     <div className="spell-printing">
       <div className="spell-printing-header">
         {classLevels?.length > 0 ? (
-          <ClassLevelBadges spellLevels={classLevels} />
+          <>
+            <ClassLevelBadges spellLevels={classLevels} />
+            {cantripBadge}
+          </>
         ) : (
           <>
             {spellLevelDruid != null && (
@@ -113,6 +120,7 @@ export function PrintingBlock({ printing }) {
         </span>
       </div>
       {note && <p className="note">{note}</p>}
+      {full?.grantedBy && <p className="note">Granted by {full.grantedBy}.</p>}
       {full ? (
         <>
           <div className="spell-fact-row">

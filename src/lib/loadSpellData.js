@@ -67,6 +67,7 @@ const STRING_FIELDS = [
   'spellResistance',
   'usage',
   'abilityType',
+  'grantedBy',
 ]
 const ARRAY_FIELDS = ['descriptors', 'components']
 
@@ -113,7 +114,23 @@ function validateSpellEntry(entry, fileName) {
     )
     return null
   }
-  return { ...entry, otherPrintings: sanitizeOtherPrintings(entry.otherPrintings, `${entry.name} (${fileName})`) }
+  if (entry.lyraPreparableAt != null && typeof entry.lyraPreparableAt !== 'number') {
+    console.warn(`Spell data: "${entry.name}" in ${fileName} has a non-numeric "lyraPreparableAt" — skipped.`)
+    return null
+  }
+  return {
+    ...entry,
+    spellLevels: normalizeClassLevels(entry.spellLevels),
+    otherPrintings: sanitizeOtherPrintings(entry.otherPrintings, `${entry.name} (${fileName})`),
+  }
+}
+
+// Class levels for a spell that isn't on the druid list, written either as
+// [{ class, level }] or as { "Sor/Wiz": 0 }. Downstream only sees the list.
+function normalizeClassLevels(spellLevels) {
+  if (Array.isArray(spellLevels)) return spellLevels
+  if (!isPlainObject(spellLevels)) return null
+  return Object.entries(spellLevels).map(([cls, level]) => ({ class: cls, level }))
 }
 
 // Entries flagged `referenceOnly: true` (currently just data/spells/referenced-spells.json)

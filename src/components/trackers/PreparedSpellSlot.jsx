@@ -3,6 +3,11 @@ import { findSpellGroup, loadSpellGroups, suggestSpells } from '../../lib/prepar
 
 const SpellDescription = lazy(() => import('../spells/SpellDescription'))
 
+// Marks a spell that isn't a druid spell, in the pick-list and on the slot.
+function OffListTag({ group }) {
+  return <span className="off-list-tag">{group.isArcane ? 'Arcane' : 'Not druid'}</span>
+}
+
 // One prepared-spell slot (an orison counts as level 0): a plain text input
 // that also offers a pick-list of matching spells at this slot's level.
 // Typing is always saved as typed — a pick just fills in the canonical name,
@@ -73,6 +78,7 @@ export default function PreparedSpellSlot({ level, index, value, onChange }) {
           onBlur={() => setFocused(false)}
           onKeyDown={handleKeyDown}
         />
+        {matched?.lyraPreparableAt != null && <OffListTag group={matched} />}
         {matched && (
           <button
             type="button"
@@ -100,6 +106,7 @@ export default function PreparedSpellSlot({ level, index, value, onChange }) {
                 }}
               >
                 {g.name}
+                {g.lyraPreparableAt != null && <OffListTag group={g} />}
               </li>
             ))}
           </ul>

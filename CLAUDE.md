@@ -588,7 +588,8 @@ holds `referenceOnly: true` entries (Polymorph, Antimagic Field…) that exist o
 resolve — excluded from the list, counts and filters. Search is substring; filters (level 0–9,
 `Sp` for spell-likes, source) AND together; results sort by level then name with level headers
 (a numeric filter pins the header level; "All"/"Sp" use each spell's lowest). Missing fields
-render `—`. The tab is `React.lazy`'d, which pulls the whole data chain into one on-demand chunk
+render `—`. Spells with no druid level sort last, under "Arcane Cantrips", "Level Unknown" or
+"Spell-Like Ability". The tab is `React.lazy`'d, which pulls the whole data chain into one on-demand chunk
 (main bundle ≈ 125 kB gz; the spell chunk ≈ 207 kB gz — check `npm run build` output after touching imports; the main chunk growing by hundreds of kB means a static import leaked).
 
 **Spell schema** (`data/spells/<book>.json`): `name`, `source`, `page` (printed page, not PDF
@@ -597,9 +598,21 @@ page; `null` for the Dragon Magazine compilation, which has no recoverable per-i
 `range`, `targetAreaEffect{type,value}`, `duration`, `savingThrow`, `spellResistance`,
 `description` (paraphrased, never printed text — **length follows the spell**: every duration,
 area, bonus, save/SR interaction, component and every branch of a multi-mode spell, never "see
-text"), `otherPrintings[]`, `abilityType` (`spell` | `spell-like`; spell-like adds `usage`
-"at will"/"1/day" and may *also* carry a real level — Intensify Manifest Zone is both). Optional:
-`functionsAs`, `scalable`, `article` (Dragon Magazine only), `note`. `null` only for fields a
+text"), `otherPrintings[]`, `abilityType` (`spell` | `spell-like` | `cantrip`). A `spell-like`
+is a class-granted ability, adds `usage` "at will"/"1/day" and may *also* carry a real level
+(Intensify Manifest Zone is both). A `cantrip` is **prepared and cast** like any spell but
+unlimited once prepared (Mage Hand) — not the same thing as Detect Manifest Zone. Optional:
+`functionsAs`, `scalable`, `article` (Dragon Magazine only), `note`, and:
+- `spellLevels` — class levels for a spell with no druid level (`spellLevelDruid: null`), as
+  `[{class, level}]` or `{"Sor/Wiz": 0}` (the loader makes both a list). Shown as class badges
+  in place of a druid level; the numeric level filters skip it.
+- `lyraPreparableAt` — the spell level at which a non-druid spell enters Lyra's preparable pool.
+  The slot picker offers it at that level beside the druid spells, tagged "Arcane" (or "Not
+  druid"), and it uses one of that level's slots. It is *not* an always-available conversion.
+- `grantedBy` — why Lyra has a spell that isn't on her class list (shown as "Granted by …"):
+  Mage Hand ← Otherworldly Magic (PF2e Elf ancestry feat, level 9, DM-approved leveling table;
+  its PF2e heightening has no 3.5 equivalent — printed 3.5 spell used pending a DM ruling);
+  Detect / Intensify Manifest Zone ← Planar Shepherd 2 / 7. `null` only for fields a
 book genuinely doesn't print.
 
 **`otherPrintings` for spells:** each printing shows **its own book's level** (`spellLevelDruid`
@@ -609,7 +622,7 @@ entry as a reprint; if mechanics differ it's a different spell (Entomb in Frostb
 `[War]` spells need War Magic Study and Dark Sun defiler spells have no equivalent here — both
 flagged on the entry, not silently added.
 
-**Coverage** (907 entries / 25 files incl. 12 reference-only): PHB 175, Spell Compendium 261,
+**Coverage** (908 entries / 25 files incl. 12 reference-only): PHB 176, Spell Compendium 261,
 Complete Divine 66, Masters of the Wild 62, Frostburn 59, Sandstorm 52, Dragon Magazine 44,
 Quintessential Druid 35 + II 19, Savage Species 18, Complete Adventurer 17, Planar Handbook 16,
 Complete Mage 15, Complete Arcane 12, Complete Champion 12, PGtF 9 (hand-curated from a 6-page
@@ -809,7 +822,7 @@ heights or sticky headers land at the wrong offset (`partySection.css` stacks th
   daily-ability tracking; Summons Out + Next round; effects ledger.
 - XP tracking, level-up flow, ability score editor, skill purchase, feat picker with prerequisite
   flags, Quen's table-driven progression with HP-roll prompts.
-- Spells tab over 895 extracted spells; prepared-spell search; expandable spell references
+- Spells tab over 896 extracted spells; prepared-spell search; expandable spell references
   everywhere; all 45 skills listed.
 - Spell-card tool: composer, paste parser, Supabase persistence, auto-fit, print sheets.
 

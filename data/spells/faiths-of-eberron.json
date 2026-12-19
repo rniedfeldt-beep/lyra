@@ -23,6 +23,7 @@
     "spellResistance": "No",
     "description": "Senses manifest zones (areas where another plane's energies and traits leak into the Material Plane) within the emanation, revealing more with each round of concentration: round 1, presence or absence of a zone (obvious zones give no new information; a zone in range but out of line of sight is sensed by direction only); round 2, a rough age category for the zone (Nascent under 1 day, New up to 30 days, Young up to 1 year, Mature up to 10 years, Old up to 100 years, Ancient beyond that), plus whether it will fade within 24 hours; round 3, which plane the zone connects to, and its exact borders if the zone is small enough to fit entirely within the spell's area (otherwise only the portion inside the area is known). Penetrates most barriers except a thin lead sheet, 1 in. of common metal, 1 ft. of stone, or 3 ft. of wood or dirt.",
     "otherPrintings": [],
+    "grantedBy": "Planar Shepherd 2",
     "abilityType": "spell-like",
     "usage": "at will"
   },
@@ -51,6 +52,7 @@
     "spellResistance": "Yes",
     "description": "A lengthy ritual that permanently intensifies an existing manifest zone tied to a specific plane within the area, strengthening its effects by one \"step.\" A ringed zone (one with concentric bands of increasing planar strength) has each ring take on the next-inward ring's stronger effect, while the innermost ring instead gains one planar trait it didn't already have; a zone with uniform effects instead gains one planar trait of the caster's choice. A given zone or ring can't be enhanced by this spell more than once. The effect can't be dispelled, only removed via limited wish, miracle, planar bubble, or wish. Focus: a gem, precious metal, or concentrated planar essence worth at least 500 gp. XP cost: 500.",
     "otherPrintings": [],
+    "grantedBy": "Planar Shepherd 7",
     "abilityType": "spell-like",
     "usage": "1/day"
   }

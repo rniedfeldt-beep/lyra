@@ -4491,5 +4491,32 @@
     "description": "Wards the touched creature with a magical barrier against evil creatures: a +2 deflection bonus to AC and +2 resistance bonus on saves against attacks or effects from evil creatures, a block against possession and mental control (including charm and compulsion effects that grant ongoing control), and a barrier against bodily contact by summoned creatures (their natural weapon attacks fail and recoil unless they're good). Spell resistance can let a creature overcome the barrier to touch the subject. Not on the standard druid spell list; Lyra could cast this as if it were a druid spell of this level if she takes the Gatekeeper Initiate feat (Eberron Campaign Setting, p. 54). Granted at 1st level through the feat.",
     "otherPrintings": [],
     "abilityType": "spell"
+  },
+  {
+    "name": "Mage Hand",
+    "source": "Player's Handbook v3.5",
+    "page": 249,
+    "spellLevelDruid": null,
+    "spellLevels": { "Brd": 0, "Sor/Wiz": 0 },
+    "school": "Transmutation",
+    "subschool": null,
+    "descriptors": [],
+    "components": ["V", "S"],
+    "castingTime": "1 standard action",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "targetAreaEffect": {
+      "type": "target",
+      "value": "One nonmagical, unattended object weighing up to 5 lb."
+    },
+    "duration": "Concentration",
+    "savingThrow": "None",
+    "spellResistance": "No",
+    "description": "You point at an object and lift it, moving it through the air at a distance. As a move action you can propel the object up to 15 feet in any direction. The spell ends if the distance between you and the object ever exceeds the spell's range. It affects only a nonmagical, unattended object weighing up to 5 pounds.",
+    "abilityType": "cantrip",
+    "usage": "unlimited once prepared",
+    "lyraPreparableAt": 0,
+    "grantedBy": "Otherworldly Magic (Pathfinder 2e Elf ancestry feat, Player Core p.48), character level 9",
+    "note": "Arcane cantrip, prepared after each rest like a druid orison, then unlimited use. The PF2e feat heightens cantrips to a spell rank equal to half character level rounded up, which has no 3.5 equivalent; using 3.5 Mage Hand as printed pending a DM ruling.",
+    "otherPrintings": []
   }
 ]
